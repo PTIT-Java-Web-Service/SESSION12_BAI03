@@ -1,0 +1,154 @@
+{
+	"info": {
+		"_postman_id": "bt03-orders-api",
+		"name": "SS12-BT03 Orders API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GET all orders",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://localhost:8080/api/orders",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders"]
+				}
+			}
+		},
+		{
+			"name": "GET order by id - success",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://localhost:8080/api/orders/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders", "1"]
+				}
+			}
+		},
+		{
+			"name": "GET order by id - 404",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://localhost:8080/api/orders/999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders", "999"]
+				}
+			}
+		},
+		{
+			"name": "POST add order - 201",
+			"request": {
+				"method": "POST",
+				"url": {
+					"raw": "http://localhost:8080/api/orders",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders"]
+				},
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"customerName\": \"Le Van C\", \"product\": \"Monitor\", \"quantity\": 1, \"totalAmount\": 300.0}"
+				}
+			}
+		},
+		{
+			"name": "POST add order - 400",
+			"request": {
+				"method": "POST",
+				"url": {
+					"raw": "http://localhost:8080/api/orders",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders"]
+				},
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"customerName\": \"\", \"product\": \"Test\", \"quantity\": 1, \"totalAmount\": 10.0}"
+				}
+			}
+		},
+		{
+			"name": "PUT update order - 200",
+			"request": {
+				"method": "PUT",
+				"url": {
+					"raw": "http://localhost:8080/api/orders/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders", "1"]
+				},
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"customerName\": \"Nguyen Van A Updated\", \"product\": \"Laptop Pro\", \"quantity\": 2, \"totalAmount\": 3000.0}"
+				}
+			}
+		},
+		{
+			"name": "PUT update order - 404",
+			"request": {
+				"method": "PUT",
+				"url": {
+					"raw": "http://localhost:8080/api/orders/999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders", "999"]
+				},
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"customerName\": \"Test\", \"product\": \"Test\", \"quantity\": 1, \"totalAmount\": 10.0}"
+				}
+			}
+		},
+		{
+			"name": "DELETE order - 204",
+			"request": {
+				"method": "DELETE",
+				"url": {
+					"raw": "http://localhost:8080/api/orders/2",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders", "2"]
+				}
+			}
+		},
+		{
+			"name": "DELETE order - 404",
+			"request": {
+				"method": "DELETE",
+				"url": {
+					"raw": "http://localhost:8080/api/orders/999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "orders", "999"]
+				}
+			}
+		}
+	]
+}
